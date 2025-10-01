@@ -1,0 +1,19 @@
+{
+  "posted_claims": [
+    {
+      "original_id": "sara-prescription-claim-1",
+      "hapi_id": "8",
+      "status": "success"
+    },
+    {
+      "original_id": "sara-prescription-claim-2",
+      "hapi_id": "9",
+      "status": "success"
+    },
+    {
+      "original_id": "sara-prescription-claim-3",
+      "hapi_id": "10",
+      "status": "success"
+    }
+  ]
+}

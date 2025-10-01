@@ -1,0 +1,535 @@
+{
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:ad4661c5-f465-473e-bd76-b0d8b1f9a536",
+      "resource": {
+        "author": [
+          {
+            "display": "International Patient Passport System"
+          }
+        ],
+        "date": "2025-09-29T16:07:54.553310",
+        "id": "ad4661c5-f465-473e-bd76-b0d8b1f9a536",
+        "resourceType": "Composition",
+        "section": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "56445-0",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div><p><strong>Patient Demographics:</strong></p><ul><li>Name: Sara Akka</li><li>Date of Birth: 1980-03-14</li><li>Gender: female</li><li>Patient ID: 6</li></ul></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:6"
+              }
+            ]
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11450-4",
+                  "display": "Problem List"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div><p><strong>Medical Conditions:</strong></p><ul><li>\u2022 Essential hypertension (I10) - Active</li><li>\u2022 Hyperlipidemia, unspecified (E78.5) - Active</li><li>\u2022 Gastro-esophageal reflux disease without esophagitis (K21.9) - Active</li><li>\u2022 Type 2 diabetes mellitus without complications (E11.9) - Active</li></ul></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:sara-condition-i10"
+              },
+              {
+                "reference": "urn:uuid:sara-condition-e78-5"
+              },
+              {
+                "reference": "urn:uuid:sara-condition-k21-9"
+              },
+              {
+                "reference": "urn:uuid:sara-condition-e11-9"
+              }
+            ]
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "10190-7",
+                  "display": "History of Medication use"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div><p><strong>Prescription History:</strong></p><ul><li>\u2022 Metformin hydrochloride 500 MG Oral Tablet (90 tablets) - for diabetes management</li><li>\u2022 Lisinopril 10 MG Oral Tablet (30 tablets) - for hypertension control</li><li>\u2022 Atorvastatin 20 MG Oral Tablet (30 tablets) - for cholesterol management</li><li>\u2022 Omeprazole 20 MG Delayed Release Oral Capsule (30 capsules) - for GERD treatment</li></ul></div>"
+            },
+            "entry": []
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "48765-2",
+                  "display": "Allergies, adverse reactions, alerts"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div><p><strong>Allergies and Adverse Reactions:</strong></p><ul><li>\u2022 No known drug allergies - Confirmed</li></ul></div>"
+            },
+            "entry": []
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "display": "Sara Akka",
+          "reference": "urn:uuid:6"
+        },
+        "title": "International Patient Summary for Sara Akka - Enhanced Clinical Data",
+        "type": {
+          "coding": [
+            {
+              "code": "60591-5",
+              "display": "Patient summary Document",
+              "system": "http://loinc.org"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6",
+      "resource": {
+        "active": true,
+        "address": [
+          {
+            "city": "Casablanca",
+            "country": "Maroc",
+            "extension": [
+              {
+                "extension": [
+                  {
+                    "url": "http://fhir.openmrs.org/ext/address#address1",
+                    "valueString": "18 rue des fleurs"
+                  }
+                ],
+                "url": "http://fhir.openmrs.org/ext/address"
+              }
+            ],
+            "id": "eb558d48-5c0e-4534-a552-69c8949f93b6",
+            "postalCode": "1000",
+            "use": "home"
+          }
+        ],
+        "birthDate": "1980-03-14",
+        "contained": [
+          {
+            "activity": {
+              "coding": [
+                {
+                  "code": "CREATE",
+                  "display": "create",
+                  "system": "http://terminology.hl7.org/CodeSystemv3-DataOperation"
+                }
+              ]
+            },
+            "agent": [
+              {
+                "role": [
+                  {
+                    "coding": [
+                      {
+                        "code": "AUT",
+                        "display": "author",
+                        "system": "http://terminology.hl7.org/CodeSystemv3-ParticipationType"
+                      }
+                    ]
+                  }
+                ],
+                "type": {
+                  "coding": [
+                    {
+                      "code": "author",
+                      "display": "Author",
+                      "system": "http://terminology.hl7.org/CodeSystemprovenance-participant-type"
+                    }
+                  ]
+                },
+                "who": {
+                  "display": "Super User",
+                  "reference": "Practitioner/82f18b44-6814-11e8-923f-e9a88dcb533f",
+                  "type": "Practitioner"
+                }
+              }
+            ],
+            "id": "7f618ab5-1773-4a99-a5f8-0165243b47a7",
+            "recorded": "2025-09-29T14:21:02.000+00:00",
+            "resourceType": "Provenance"
+          }
+        ],
+        "deceasedBoolean": false,
+        "gender": "female",
+        "id": "6",
+        "identifier": [
+          {
+            "extension": [
+              {
+                "url": "http://fhir.openmrs.org/ext/patient/identifier#location",
+                "valueReference": {
+                  "display": "Outpatient Clinic",
+                  "reference": "Location/58c57d25-8d39-41ab-8422-108a0c277d98",
+                  "type": "Location"
+                }
+              }
+            ],
+            "id": "0be6f9b2-4087-48cb-b313-fb8bb9d164ef",
+            "type": {
+              "text": "OpenMRS ID"
+            },
+            "use": "official",
+            "value": "10003P"
+          }
+        ],
+        "meta": {
+          "lastUpdated": "2025-09-29T14:28:03.762+00:00",
+          "versionId": "1"
+        },
+        "name": [
+          {
+            "family": "Akka",
+            "given": [
+              "Sara"
+            ],
+            "id": "1c222df7-bc0b-4459-95ed-118fd5e4965a"
+          }
+        ],
+        "resourceType": "Patient",
+        "telecom": [
+          {
+            "id": "eb9276d0-7936-4e3c-bdb1-8effc449ec12",
+            "value": "9132847139"
+          }
+        ],
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><table class=\"hapiPropertyTable\"><tbody><tr><td>Id:</td><td>ed998a59-6310-44f7-acc9-2fdcf71ec669</td></tr><tr><td>Identifier:</td><td><div>10003P</div></td></tr><tr><td>Active:</td><td>true</td></tr><tr><td>Name:</td><td> Sara <b>AKKA </b></td></tr><tr><td>Telecom:</td><td> 9132847139 </td></tr><tr><td>Gender:</td><td>FEMALE</td></tr><tr><td>Birth Date:</td><td>14/03/1980</td></tr><tr><td>Deceased:</td><td>false</td></tr><tr><td>Address:</td><td><span>Casablanca </span><span>Maroc </span></td></tr></tbody></table></div>",
+          "status": "generated"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:sara-condition-i10",
+      "resource": {
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis",
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active",
+              "display": "Active",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "code": "I10",
+              "display": "Essential hypertension",
+              "system": "http://hl7.org/fhir/sid/icd-10-cm"
+            }
+          ],
+          "text": "Essential hypertension"
+        },
+        "id": "sara-condition-i10",
+        "meta": {
+          "lastUpdated": "2025-09-29T15:58:07.339+00:00",
+          "versionId": "1"
+        },
+        "recordedDate": "2024-01-15T10:00:00Z",
+        "recorder": {
+          "display": "Dr. Smith",
+          "reference": "Practitioner/1"
+        },
+        "resourceType": "Condition",
+        "severity": {
+          "coding": [
+            {
+              "code": "6736007",
+              "display": "Moderate",
+              "system": "http://snomed.info/sct"
+            }
+          ]
+        },
+        "subject": {
+          "display": "Sara Akka",
+          "reference": "Patient/6"
+        },
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Condition:</b> Essential hypertension</p><p><b>Code:</b> I10</p><p><b>Status:</b> Active</p></div>",
+          "status": "generated"
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "code": "confirmed",
+              "display": "Confirmed",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:sara-condition-e78-5",
+      "resource": {
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis",
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active",
+              "display": "Active",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "code": "E78.5",
+              "display": "Hyperlipidemia, unspecified",
+              "system": "http://hl7.org/fhir/sid/icd-10-cm"
+            }
+          ],
+          "text": "Hyperlipidemia, unspecified"
+        },
+        "id": "sara-condition-e78-5",
+        "meta": {
+          "lastUpdated": "2025-09-29T15:58:08.084+00:00",
+          "versionId": "1"
+        },
+        "recordedDate": "2024-01-15T10:00:00Z",
+        "recorder": {
+          "display": "Dr. Smith",
+          "reference": "Practitioner/1"
+        },
+        "resourceType": "Condition",
+        "severity": {
+          "coding": [
+            {
+              "code": "6736007",
+              "display": "Moderate",
+              "system": "http://snomed.info/sct"
+            }
+          ]
+        },
+        "subject": {
+          "display": "Sara Akka",
+          "reference": "Patient/6"
+        },
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Condition:</b> Hyperlipidemia, unspecified</p><p><b>Code:</b> E78.5</p><p><b>Status:</b> Active</p></div>",
+          "status": "generated"
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "code": "confirmed",
+              "display": "Confirmed",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:sara-condition-k21-9",
+      "resource": {
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis",
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active",
+              "display": "Active",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "code": "K21.9",
+              "display": "Gastro-esophageal reflux disease without esophagitis",
+              "system": "http://hl7.org/fhir/sid/icd-10-cm"
+            }
+          ],
+          "text": "Gastro-esophageal reflux disease without esophagitis"
+        },
+        "id": "sara-condition-k21-9",
+        "meta": {
+          "lastUpdated": "2025-09-29T15:58:08.181+00:00",
+          "versionId": "1"
+        },
+        "recordedDate": "2024-01-15T10:00:00Z",
+        "recorder": {
+          "display": "Dr. Smith",
+          "reference": "Practitioner/1"
+        },
+        "resourceType": "Condition",
+        "severity": {
+          "coding": [
+            {
+              "code": "6736007",
+              "display": "Moderate",
+              "system": "http://snomed.info/sct"
+            }
+          ]
+        },
+        "subject": {
+          "display": "Sara Akka",
+          "reference": "Patient/6"
+        },
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Condition:</b> Gastro-esophageal reflux disease without esophagitis</p><p><b>Code:</b> K21.9</p><p><b>Status:</b> Active</p></div>",
+          "status": "generated"
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "code": "confirmed",
+              "display": "Confirmed",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:sara-condition-e11-9",
+      "resource": {
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis",
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "code": "active",
+              "display": "Active",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "code": "E11.9",
+              "display": "Type 2 diabetes mellitus without complications",
+              "system": "http://hl7.org/fhir/sid/icd-10-cm"
+            }
+          ],
+          "text": "Type 2 diabetes mellitus without complications"
+        },
+        "id": "sara-condition-e11-9",
+        "meta": {
+          "lastUpdated": "2025-09-29T15:58:08.290+00:00",
+          "versionId": "1"
+        },
+        "recordedDate": "2024-01-15T10:00:00Z",
+        "recorder": {
+          "display": "Dr. Smith",
+          "reference": "Practitioner/1"
+        },
+        "resourceType": "Condition",
+        "severity": {
+          "coding": [
+            {
+              "code": "6736007",
+              "display": "Moderate",
+              "system": "http://snomed.info/sct"
+            }
+          ]
+        },
+        "subject": {
+          "display": "Sara Akka",
+          "reference": "Patient/6"
+        },
+        "text": {
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Condition:</b> Type 2 diabetes mellitus without complications</p><p><b>Code:</b> E11.9</p><p><b>Status:</b> Active</p></div>",
+          "status": "generated"
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "code": "confirmed",
+              "display": "Confirmed",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "id": "0f5d9b82-35d2-4041-85d8-eaa9ff1e44f4",
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:0f5d9b82-35d2-4041-85d8-eaa9ff1e44f4"
+  },
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips"
+    ]
+  },
+  "resourceType": "Bundle",
+  "timestamp": "2025-09-29T16:07:54.551324",
+  "type": "document"
+}

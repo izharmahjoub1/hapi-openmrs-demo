@@ -1,0 +1,348 @@
+import axios from 'axios'
+
+const API_BASE_URL = process.env.VUE_APP_API_URL || 'http://host.docker.internal:5005/api'
+const FHIR_BASE_URL = 'http://localhost:8082/fhir'
+
+const api = axios.create({
+  baseURL: API_BASE_URL,
+  headers: {
+    'Content-Type': 'application/json'
+  }
+})
+
+const fhirApi = axios.create({
+  baseURL: FHIR_BASE_URL,
+  headers: {
+    'Content-Type': 'application/fhir+json'
+  }
+})
+
+export const patientService = {
+  // Get list of all patients
+  async getPatients() {
+    try {
+      const response = await api.get('/patients')
+      return response.data
+    } catch (error) {
+      console.error('Error fetching patients:', error)
+      throw error
+    }
+  },
+
+  // Get a specific patient by ID
+  async getPatient(patientId) {
+    try {
+      const response = await api.get(`/patients/${patientId}`)
+      return response.data
+    } catch (error) {
+      console.error('Error fetching patient:', error)
+      throw error
+    }
+  },
+
+  // Get patient observations (vital signs, lab results) - Direct from FHIR
+  async getPatientObservations(patientId) {
+    try {
+      const response = await fhirApi.get(`/Observation?patient=${patientId}`)
+      const data = response.data
+      
+      const observations = []
+      for (const entry of bundle.entry || []) {
+        // const obs = entry.resource
+        const observation = {
+          id: obs.id,
+          code: obs.code?.coding?.[0]?.display || 'Unknown',
+          status: obs.status,
+          category: obs.category?.[0]?.coding?.[0]?.display || 'Unknown',
+          effectiveDateTime: obs.effectiveDateTime,
+          value: null,
+          interpretation: null
+        }
+        
+        // Extract value
+        if (obs.valueQuantity) {
+          observation.value = {
+            value: obs.valueQuantity.value,
+            unit: obs.valueQuantity.unit,
+            system: obs.valueQuantity.system
+          }
+        }
+        
+        // Extract interpretation
+        if (obs.interpretation?.[0]?.coding?.[0]) {
+          observation.interpretation = obs.interpretation[0].coding[0].display
+        }
+        
+        observations.push(observation)
+      }
+      
+      return observations
+    } catch (error) {
+      console.error('Error fetching patient observations:', error)
+      throw error
+    }
+  },
+
+  // Get patient vaccinations - Direct from FHIR
+// Get patient vaccinations - From backend immunization endpoint
+async getPatientVaccinations(patientId) {
+  try {
+    const response = await api.get(`/patients/${patientId}/immunizations`)
+    const data = response.data
+    
+    const vaccinations = []
+    for (const imm of data.immunizations || []) {
+      const vaccination = {
+        id: imm.id,
+        vaccineType: imm.vaccineCode || 'Unknown',
+        status: imm.status,
+        effectiveDateTime: imm.occurrenceDateTime,
+        immunizationDate: imm.occurrenceDateTime,
+        lotNumber: imm.lotNumber,
+        expirationDate: imm.expirationDate
+      }
+      vaccinations.push(vaccination)
+    }
+    
+    return vaccinations
+  } catch (error) {
+    console.error('Error fetching patient vaccinations:', error)
+    throw error
+  }
+},
+
+  // Get patient conditions - Direct from FHIR
+  async getPatientConditions(patientId) {
+    try {
+      const response = await fhirApi.get(`/Condition?patient=${patientId}`)
+      const data = response.data
+      
+      const conditions = []
+      for (const entry of bundle.entry || []) {
+        const cond = entry.resource
+        const condition = {
+          id: cond.id,
+          code: cond.code?.coding?.[0]?.display || 'Unknown',
+          clinicalStatus: cond.clinicalStatus?.coding?.[0]?.display || 'Unknown',
+          verificationStatus: cond.verificationStatus?.coding?.[0]?.display || 'Unknown',
+          category: cond.category?.[0]?.coding?.[0]?.display || 'Unknown',
+          onsetDateTime: cond.onsetDateTime,
+          recordedDate: cond.recordedDate
+        }
+        conditions.push(condition)
+      }
+      
+      return conditions
+    } catch (error) {
+      console.error('Error fetching patient conditions:', error)
+      throw error
+    }
+  },
+
+  // Get patient medications - Direct from FHIR
+  async getPatientMedications(patientId) {
+    try {
+      const response = await fhirApi.get(`/MedicationRequest?patient=${patientId}`)
+      const data = response.data
+      
+      const medications = []
+      for (const entry of bundle.entry || []) {
+        const med = entry.resource
+        const medication = {
+          id: med.id,
+          medication: med.medicationCodeableConcept?.coding?.[0]?.display || 'Unknown',
+          status: med.status,
+          intent: med.intent,
+          authoredOn: med.authoredOn,
+          dosageInstruction: []
+        }
+        
+        // Extract dosage instructions
+        for (const dosage of med.dosageInstruction || []) {
+          const dosageInfo = {
+            text: dosage.text || '',
+            timing: dosage.timing?.repeat || {},
+            dose: null
+          }
+          
+          // Extract dose information
+          if (dosage.doseAndRate?.[0]?.doseQuantity) {
+            const doseQuantity = dosage.doseAndRate[0].doseQuantity
+            dosageInfo.dose = {
+              value: doseQuantity.value,
+              unit: doseQuantity.unit
+            }
+          }
+          
+          medication.dosageInstruction.push(dosageInfo)
+        }
+        
+        medications.push(medication)
+      }
+      
+      return medications
+    } catch (error) {
+      console.error('Error fetching patient medications:', error)
+      throw error
+    }
+  },
+
+  // Get comprehensive clinical summary - Direct from FHIR
+  async getPatientClinicalSummary(patientId) {
+    try {
+      // Fetch all clinical data in parallel
+      const [observations, vaccinations, conditions, medications] = await Promise.all([
+        this.getPatientObservations(patientId),
+        this.getPatientVaccinations(patientId),
+        this.getPatientConditions(patientId),
+        this.getPatientMedications(patientId)
+      ])
+      
+      // Organize observations by category
+      const vitalSigns = observations.filter(obs => 
+        obs.category === 'Vital Signs' || obs.category === 'vital-signs'
+      )
+      const labResults = observations.filter(obs => 
+        obs.category === 'Laboratory' || obs.category === 'laboratory'
+      )
+      
+      return {
+        patient_id: patientId,
+        vital_signs: vitalSigns,
+        lab_results: labResults,
+        vaccinations: vaccinations,
+        conditions: conditions,
+        medications: medications,
+        summary: {
+          total_observations: observations.length,
+          total_conditions: conditions.length,
+          total_medications: medications.length,
+          total_vaccinations: vaccinations.length,
+          vital_signs_count: vitalSigns.length,
+          lab_results_count: labResults.length
+        }
+      }
+    } catch (error) {
+      console.error('Error fetching patient clinical summary:', error)
+      throw error
+    }
+  },
+
+  // Trigger backend sync from HAPI FHIR
+  async syncFromFHIR() {
+    try {
+      const response = await api.post('/sync')
+      return response.data
+    } catch (error) {
+      console.error('Error syncing from FHIR:', error)
+      throw error
+    }
+  },
+
+  // Create a new Patient via backend → HAPI FHIR
+  async createPatient({ name, gender, birthDate }) {
+    try {
+      const response = await api.post('/patients', { name, gender, birthDate })
+      return response.data
+    } catch (error) {
+      console.error('Error creating patient:', error)
+      throw error
+    }
+  },
+
+  // Get IPS bundle for a patient
+  async getIPSBundle(patientId) {
+    try {
+      const response = await api.get(`/ips/${patientId}`)
+      return response.data
+    } catch (error) {
+      console.error('Error fetching IPS bundle:', error)
+      throw error
+    }
+  },
+
+  // Download PDF passport
+  async downloadPDF(patientId) {
+    try {
+      const response = await api.get(`/ips/${patientId}?format=pdf`, {
+        responseType: 'blob'
+      })
+      return response.data
+    } catch (error) {
+      console.error('Error downloading PDF:', error)
+      throw error
+    }
+  },
+
+  // Export IPS bundle to another FHIR server
+  async exportToFHIRServer(patientId, targetServer) {
+    try {
+      const response = await api.post(`/ips/${patientId}/export`, {
+        targetServer: targetServer
+      })
+      return response.data
+    } catch (error) {
+      console.error('Error exporting to FHIR server:', error)
+      throw error
+    }
+  },
+
+  // Analyze IPS fields completeness
+  async analyzeIPSFields(patientId) {
+    try {
+      const response = await api.get(`/ips/${patientId}/analysis`)
+      return response.data
+    } catch (error) {
+      console.error('Error analyzing IPS fields:', error)
+      throw error
+    }
+  }
+  // Certificate Management Methods
+  async requestCertificate(requestData) {
+    try {
+      const response = await api.post("/certificates/request", requestData)
+      return response.data
+    } catch (error) {
+      console.error("Error requesting certificate:", error)
+      throw error
+    }
+  },
+
+  async prepareHajjCertificate(patientId, purpose) {
+    try {
+      const response = await api.post("/certificates/hajj", {
+        patientId: patientId,
+        purpose: purpose
+      })
+      return response.data
+    } catch (error) {
+      console.error("Error preparing Hajj certificate:", error)
+      throw error
+    }
+  },
+
+  async getStoredCertificates(patientId) {
+    try {
+      const response = await api.get(`/certificates/${patientId}`)
+      return response.data || []
+    } catch (error) {
+      console.error("Error fetching stored certificates:", error)
+      return []
+    }
+  },
+
+  async syncIPSMultiProvider(identifierSystem, identifierValue) {
+    try {
+      const response = await api.post("/sync/multi-provider", {
+        identifierSystem: identifierSystem,
+        identifierValue: identifierValue
+      })
+      return response.data
+    } catch (error) {
+      console.error("Error syncing from multi-provider:", error)
+      throw error
+    }
+  }
+}
+
+export default api

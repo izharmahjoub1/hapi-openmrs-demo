@@ -1,0 +1,253 @@
+{
+  "patients": [
+    {
+      "fhirId": "1",
+      "patientNumber": "10000X",
+      "firstName": "Mohamed",
+      "lastName": "Salah",
+      "dateOfBirth": "2016-03-25",
+      "gender": "male",
+      "address": {
+        "street": "Cite des fleurs",
+        "city": "",
+        "state": "",
+        "postalCode": "",
+        "country": ""
+      },
+      "phone": "123456",
+      "email": "",
+      "syncDate": "2025-09-29T16:46:30.317981",
+      "source": "FHIR"
+    },
+    {
+      "fhirId": "2",
+      "patientNumber": "10001V",
+      "firstName": "Mohamed",
+      "lastName": "Souissi",
+      "dateOfBirth": "1999-03-12",
+      "gender": "male",
+      "address": {
+        "street": "rue des fleurs",
+        "city": "",
+        "state": "",
+        "postalCode": "",
+        "country": ""
+      },
+      "phone": "142124421",
+      "email": "",
+      "syncDate": "2025-09-29T16:46:30.415577",
+      "source": "FHIR"
+    },
+    {
+      "fhirId": "3",
+      "patientNumber": "10002T",
+      "firstName": "Simon",
+      "lastName": "Balthazar",
+      "dateOfBirth": "1980-01-18",
+      "gender": "male",
+      "address": {
+        "street": "rue de la pompe",
+        "city": "",
+        "state": "",
+        "postalCode": "",
+        "country": ""
+      },
+      "phone": "293487423987",
+      "email": "",
+      "syncDate": "2025-09-29T16:46:30.452234",
+      "source": "FHIR"
+    },
+    {
+      "fhirId": "5",
+      "patientNumber": "10000X",
+      "firstName": "Mohamed",
+      "lastName": "Ben Salah",
+      "dateOfBirth": "2016-03-25",
+      "gender": "male",
+      "address": {
+        "street": "",
+        "city": "Casablanca",
+        "state": "",
+        "postalCode": "1000",
+        "country": "Morocco"
+      },
+      "phone": "",
+      "email": "",
+      "syncDate": "2025-09-29T16:46:30.490214",
+      "source": "FHIR"
+    },
+    {
+      "fhirId": "6",
+      "patientNumber": "10003P",
+      "firstName": "Sara",
+      "lastName": "Akka",
+      "dateOfBirth": "1980-03-14",
+      "gender": "female",
+      "address": {
+        "street": "",
+        "city": "Casablanca",
+        "state": "",
+        "postalCode": "1000",
+        "country": "Maroc"
+      },
+      "phone": "",
+      "email": "",
+      "syncDate": "2025-09-29T16:46:30.527287",
+      "source": "FHIR"
+    }
+  ],
+  "claims": [
+    {
+      "fhirId": "4",
+      "patientId": "1",
+      "claimDate": "2025-09-29",
+      "status": "pending",
+      "totalAmount": 100.0,
+      "currency": "USD",
+      "items": [
+        {
+          "serviceCode": "123456789",
+          "serviceName": "Medical consultation",
+          "quantity": 1,
+          "unitPrice": 100.0,
+          "totalPrice": 100.0
+        }
+      ],
+      "diagnoses": [],
+      "provider": "",
+      "priority": "normal",
+      "syncDate": "2025-09-29T16:46:30.415554",
+      "source": "FHIR"
+    },
+    {
+      "fhirId": "8",
+      "patientId": "6",
+      "claimDate": "2024-01-15",
+      "status": "pending",
+      "totalAmount": 21.0,
+      "currency": "USD",
+      "items": [
+        {
+          "serviceCode": "7980",
+          "serviceName": "Metformin hydrochloride 500 MG Oral Tablet",
+          "quantity": 90,
+          "unitPrice": 0.15,
+          "totalPrice": 13.5
+        },
+        {
+          "serviceCode": "617312",
+          "serviceName": "Lisinopril 10 MG Oral Tablet",
+          "quantity": 30,
+          "unitPrice": 0.25,
+          "totalPrice": 7.5
+        }
+      ],
+      "diagnoses": [
+        {
+          "code": "E11.9",
+          "description": "Type 2 diabetes mellitus without complications"
+        },
+        {
+          "code": "I10",
+          "description": "Essential hypertension"
+        }
+      ],
+      "provider": "City Medical Center",
+      "priority": "Normal",
+      "syncDate": "2025-09-29T16:46:30.599426",
+      "source": "FHIR"
+    },
+    {
+      "fhirId": "9",
+      "patientId": "6",
+      "claimDate": "2024-02-10",
+      "status": "pending",
+      "totalAmount": 37.5,
+      "currency": "USD",
+      "items": [
+        {
+          "serviceCode": "7980",
+          "serviceName": "Metformin hydrochloride 500 MG Oral Tablet",
+          "quantity": 90,
+          "unitPrice": 0.15,
+          "totalPrice": 13.5
+        },
+        {
+          "serviceCode": "860975",
+          "serviceName": "Atorvastatin 20 MG Oral Tablet",
+          "quantity": 30,
+          "unitPrice": 0.8,
+          "totalPrice": 24.0
+        }
+      ],
+      "diagnoses": [
+        {
+          "code": "E11.9",
+          "description": "Type 2 diabetes mellitus without complications"
+        },
+        {
+          "code": "E78.5",
+          "description": "Hyperlipidemia, unspecified"
+        }
+      ],
+      "provider": "City Medical Center",
+      "priority": "Normal",
+      "syncDate": "2025-09-29T16:46:30.599456",
+      "source": "FHIR"
+    },
+    {
+      "fhirId": "10",
+      "patientId": "6",
+      "claimDate": "2024-03-05",
+      "status": "pending",
+      "totalAmount": 34.5,
+      "currency": "USD",
+      "items": [
+        {
+          "serviceCode": "7980",
+          "serviceName": "Metformin hydrochloride 500 MG Oral Tablet",
+          "quantity": 90,
+          "unitPrice": 0.15,
+          "totalPrice": 13.5
+        },
+        {
+          "serviceCode": "617312",
+          "serviceName": "Lisinopril 10 MG Oral Tablet",
+          "quantity": 30,
+          "unitPrice": 0.25,
+          "totalPrice": 7.5
+        },
+        {
+          "serviceCode": "197361",
+          "serviceName": "Omeprazole 20 MG Delayed Release Oral Capsule",
+          "quantity": 30,
+          "unitPrice": 0.45,
+          "totalPrice": 13.5
+        }
+      ],
+      "diagnoses": [
+        {
+          "code": "E11.9",
+          "description": "Type 2 diabetes mellitus without complications"
+        },
+        {
+          "code": "I10",
+          "description": "Essential hypertension"
+        },
+        {
+          "code": "K21.9",
+          "description": "Gastro-esophageal reflux disease without esophagitis"
+        }
+      ],
+      "provider": "City Medical Center",
+      "priority": "Normal",
+      "syncDate": "2025-09-29T16:46:30.599471",
+      "source": "FHIR"
+    }
+  ],
+  "summary": {
+    "totalPatients": 5,
+    "totalClaims": 4,
+    "syncDate": "2025-09-29T16:46:30.317942"
+  }
+}

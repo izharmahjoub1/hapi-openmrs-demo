@@ -1,0 +1,32 @@
+{
+  "synced_claims": [
+    {
+      "fhir_id": "4",
+      "patient_id": "1",
+      "total_amount": 100.0,
+      "status": "failed"
+    },
+    {
+      "fhir_id": "8",
+      "patient_id": "6",
+      "total_amount": 21.0,
+      "status": "failed"
+    },
+    {
+      "fhir_id": "9",
+      "patient_id": "6",
+      "total_amount": 37.5,
+      "status": "failed"
+    },
+    {
+      "fhir_id": "10",
+      "patient_id": "6",
+      "total_amount": 34.5,
+      "status": "failed"
+    }
+  ],
+  "summary": {
+    "successful": 0,
+    "failed": 4
+  }
+}

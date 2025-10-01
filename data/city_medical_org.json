@@ -1,0 +1,20 @@
+{
+  "resourceType": "Organization",
+  "id": "7",
+  "name": "City Medical Center",
+  "address": [
+    {
+      "line": ["456 Healthcare Blvd"],
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "12345",
+      "country": "US"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "+1-555-0199"
+    }
+  ]
+}
