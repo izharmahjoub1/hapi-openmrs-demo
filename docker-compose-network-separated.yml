@@ -15,15 +15,41 @@ services:
     ports:
       - "8082:8080" # External access for FHIR API
     networks:
-      - hospital
-      - ips # Also connected to IPS for patient data access
-      - fse # Also connected to FSE for claims processing
+      - fhir # Dedicated FHIR network
     healthcheck:
       test: [ "CMD", "curl", "-f", "http://localhost:8080/fhir/metadata" ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 60s
+
+  # Docker Dashboard (Central Configuration Dashboard)
+  docker-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: docker-dashboard
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    ports:
+      - "3002:3001" # External access for dashboard
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - dashboard-config:/app/config
+      - dashboard-logs:/app/logs
+    networks:
+      - fhir # Connected to FHIR network for management
+    depends_on:
+      - hapi-fhir
+    user: "0:0" # Run as root to access Docker socket
+    healthcheck:
+      test: [ "CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
   # OpenMRS Database
   openmrs-db:
@@ -326,6 +352,12 @@ volumes:
   claims-logs:
     driver: local
 
+  # Dashboard volumes
+  dashboard-config:
+    driver: local
+  dashboard-logs:
+    driver: local
+
 networks:
   # IPS Network - Patient Passport & Health Certificates
   ips:
@@ -341,3 +373,8 @@ networks:
   fse:
     external: true
     name: fse
+
+  # FHIR Network - Dedicated FHIR Server and Dashboard
+  fhir:
+    external: true
+    name: fhir

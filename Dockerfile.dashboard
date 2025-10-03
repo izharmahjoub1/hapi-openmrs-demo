@@ -1,0 +1,46 @@
+# Multi-stage build for Docker Dashboard
+FROM node:18-alpine AS frontend-builder
+
+WORKDIR /app/frontend
+COPY docker-dashboard/package*.json ./
+RUN npm ci
+
+COPY docker-dashboard/ ./
+RUN npm run build
+
+# Backend stage
+FROM node:18-alpine AS backend
+
+WORKDIR /app/backend
+COPY docker-dashboard-backend/package*.json ./
+RUN npm ci --only=production
+
+COPY docker-dashboard-backend/ ./
+
+# Production stage
+FROM node:18-alpine
+
+# Install Docker CLI for container management
+RUN apk add --no-cache docker-cli
+
+WORKDIR /app
+
+# Copy backend
+COPY --from=backend /app/backend ./
+
+# Copy frontend build
+COPY --from=frontend-builder /app/frontend/dist ./public
+
+# Create directories for config and logs
+RUN mkdir -p /app/config /app/logs
+
+# Create directories and set permissions
+RUN chmod 755 /app
+
+EXPOSE 3001
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD node -e "require('http').get('http://localhost:3001/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"
+
+CMD ["node", "server.js"]
