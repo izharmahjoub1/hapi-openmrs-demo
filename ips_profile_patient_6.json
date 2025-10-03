@@ -1,0 +1,121 @@
+{
+  "resourceType": "Composition",
+  "id": "ips-6",
+  "status": "final",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "60591-5",
+        "display": "Patient summary Document"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/6",
+    "display": "Sara Akka"
+  },
+  "date": "2025-09-29T16:50:02.641267",
+  "title": "International Patient Summary",
+  "section": [
+    {
+      "title": "Patient Demographics",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "56445-0",
+            "display": "Medical record number"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>Name: Sara Akka<br/>DOB: 1980-03-14<br/>Gender: female<br/>Patient ID: 6</div>"
+      },
+      "entry": [
+        {
+          "reference": "Patient/6"
+        }
+      ]
+    },
+    {
+      "title": "Medical Conditions",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "11450-4",
+            "display": "Problem list"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>\u2022 Type 2 diabetes mellitus without complications (from claims)<br/>\u2022 Hyperlipidemia, unspecified (from claims)<br/>\u2022 Essential hypertension (from claims)<br/>\u2022 Gastro-esophageal reflux disease without esophagitis (from claims)</div>"
+      },
+      "entry": []
+    },
+    {
+      "title": "Current Medications",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "10160-0",
+            "display": "History of medication use"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>\u2022 Atorvastatin 20 MG Oral Tablet (30 tablet) (prescribed)<br/>\u2022 Metformin hydrochloride 500 MG Oral Tablet (90 tablet) (prescribed)<br/>\u2022 Lisinopril 10 MG Oral Tablet (30 tablet) (prescribed)<br/>\u2022 Omeprazole 20 MG Delayed Release Oral Capsule (30 capsule) (prescribed)</div>"
+      },
+      "entry": []
+    },
+    {
+      "title": "Observations & Vital Signs",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8716-3",
+            "display": "Vital signs"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>No observations recorded</div>"
+      },
+      "entry": []
+    },
+    {
+      "title": "Insurance Claims",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "11496-7",
+            "display": "Insurance information"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>\u2022 Claim 8: $21.0 USD (2024-01-15)<br/>\u2022 Claim 9: $37.5 USD (2024-02-10)<br/>\u2022 Claim 10: $34.5 USD (2024-03-05)</div>"
+      },
+      "entry": [
+        {
+          "reference": "Claim/8"
+        },
+        {
+          "reference": "Claim/9"
+        },
+        {
+          "reference": "Claim/10"
+        }
+      ]
+    }
+  ]
+}

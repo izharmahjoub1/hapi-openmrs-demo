@@ -1,0 +1,119 @@
+{
+  "resourceType": "Composition",
+  "id": "ips-1",
+  "status": "final",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "60591-5",
+        "display": "Patient summary Document"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/1",
+    "display": "John Doe"
+  },
+  "date": "2025-10-02T21:59:50.181569",
+  "title": "International Patient Summary",
+  "section": [
+    {
+      "title": "Patient Demographics",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "56445-0",
+            "display": "Medical record number"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>Name: John Doe<br/>DOB: 1990-01-01<br/>Gender: male<br/>Patient ID: 1</div>"
+      },
+      "entry": [
+        {
+          "reference": "Patient/1"
+        }
+      ]
+    },
+    {
+      "title": "Medical Conditions",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "11450-4",
+            "display": "Problem list"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>\u2022 Essential hypertension</div>"
+      },
+      "entry": [
+        {
+          "reference": "Condition/2"
+        }
+      ]
+    },
+    {
+      "title": "Current Medications",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "10160-0",
+            "display": "History of medication use"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>\u2022 Lisinopril 10 MG Oral Tablet</div>"
+      },
+      "entry": [
+        {
+          "reference": "MedicationStatement/3"
+        }
+      ]
+    },
+    {
+      "title": "Observations & Vital Signs",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8716-3",
+            "display": "Vital signs"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>No observations recorded</div>"
+      },
+      "entry": []
+    },
+    {
+      "title": "Insurance Claims",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "11496-7",
+            "display": "Insurance information"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div>No claims recorded</div>"
+      },
+      "entry": []
+    }
+  ]
+}

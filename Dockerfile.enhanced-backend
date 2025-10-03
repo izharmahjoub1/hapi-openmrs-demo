@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install dependencies
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# Copy the enhanced backend
+COPY enhanced_vue_backend.py .
+
+# Expose port 5005
+EXPOSE 5005
+
+# Run the enhanced backend
+CMD ["python", "enhanced_vue_backend.py"]
+

@@ -1,0 +1,20 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+RUN pip install --no-cache-dir flask flask-cors qrcode pillow
+
+# Copy the real certificate verifier
+COPY verification-service/certificate_verifier.py ./
+
+# Expose port
+EXPOSE 5002
+
+# Start the real certificate verifier
+CMD ["python", "certificate_verifier.py"]

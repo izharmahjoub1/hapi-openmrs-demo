@@ -1,0 +1,99 @@
+{
+  "patient_id": "6",
+  "patient_name": "Sara Akka",
+  "clinical_data": {
+    "medical_conditions": [
+      {
+        "name": "Essential hypertension",
+        "code": "I10",
+        "status": "Active",
+        "description": "High blood pressure requiring medication management"
+      },
+      {
+        "name": "Hyperlipidemia, unspecified",
+        "code": "E78.5",
+        "status": "Active", 
+        "description": "High cholesterol levels requiring statin therapy"
+      },
+      {
+        "name": "Gastro-esophageal reflux disease without esophagitis",
+        "code": "K21.9",
+        "status": "Active",
+        "description": "GERD requiring proton pump inhibitor therapy"
+      },
+      {
+        "name": "Type 2 diabetes mellitus without complications",
+        "code": "E11.9",
+        "status": "Active",
+        "description": "Diabetes type 2 requiring metformin therapy"
+      }
+    ],
+    "current_medications": [
+      {
+        "name": "Metformin hydrochloride 500 MG Oral Tablet",
+        "quantity": "90 tablets",
+        "purpose": "Diabetes management",
+        "status": "Active",
+        "dosage": "Take as prescribed"
+      },
+      {
+        "name": "Lisinopril 10 MG Oral Tablet", 
+        "quantity": "30 tablets",
+        "purpose": "Hypertension control",
+        "status": "Active",
+        "dosage": "Take as prescribed"
+      },
+      {
+        "name": "Atorvastatin 20 MG Oral Tablet",
+        "quantity": "30 tablets", 
+        "purpose": "Cholesterol management",
+        "status": "Active",
+        "dosage": "Take as prescribed"
+      },
+      {
+        "name": "Omeprazole 20 MG Delayed Release Oral Capsule",
+        "quantity": "30 capsules",
+        "purpose": "GERD treatment", 
+        "status": "Active",
+        "dosage": "Take as prescribed"
+      }
+    ],
+    "allergies": [
+      {
+        "name": "No known drug allergies",
+        "status": "Confirmed",
+        "description": "Patient reports no known allergies to medications"
+      }
+    ],
+    "insurance_claims": [
+      {
+        "claim_id": "8",
+        "date": "2024-01-15",
+        "total": "$21.00 USD",
+        "medications": ["Metformin", "Lisinopril"]
+      },
+      {
+        "claim_id": "9", 
+        "date": "2024-02-10",
+        "total": "$37.50 USD",
+        "medications": ["Metformin", "Atorvastatin"]
+      },
+      {
+        "claim_id": "10",
+        "date": "2024-03-05", 
+        "total": "$34.50 USD",
+        "medications": ["Metformin", "Lisinopril", "Omeprazole"]
+      }
+    ]
+  },
+  "ips_summary": {
+    "completeness_score": 85.0,
+    "total_conditions": 4,
+    "total_medications": 4,
+    "total_claims": 3,
+    "last_updated": "2025-09-29T16:10:00Z"
+  }
+}
+
+
+

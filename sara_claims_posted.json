@@ -1,0 +1,16 @@
+{
+  "posted_claims": [
+    {
+      "original_id": "sara-prescription-claim-1",
+      "status": "failed"
+    },
+    {
+      "original_id": "sara-prescription-claim-2",
+      "status": "failed"
+    },
+    {
+      "original_id": "sara-prescription-claim-3",
+      "status": "failed"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "patient-passport-frontend",
+  "version": "1.0.0",
+  "description": "Patient Passport Vue.js Frontend",
+  "main": "index.js",
+  "scripts": {
+    "serve": "vue-cli-service serve --host 0.0.0.0 --port 3000",
+    "build": "vue-cli-service build",
+    "dev": "vue-cli-service serve"
+  },
+  "dependencies": {
+    "vue": "^3.3.0",
+    "vue-router": "^4.2.0",
+    "axios": "^1.5.0",
+    "bootstrap": "^5.3.0",
+    "bootstrap-vue": "^2.23.0"
+  },
+  "devDependencies": {
+    "@vue/cli-service": "^5.0.0",
+    "vue-template-compiler": "^2.7.0"
+  }
+}
+
+

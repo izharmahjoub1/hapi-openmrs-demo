@@ -1,0 +1,46 @@
+services:
+  openmrs-db:
+    image: mysql:8.0
+    container_name: openmrs-db-arm64
+    command: [ "mysqld", "--character-set-server=utf8", "--collation-server=utf8_general_ci", "--default-authentication-plugin=mysql_native_password", "--max_connections=300" ]
+    environment:
+      - MYSQL_ROOT_PASSWORD=openmrs
+      - MYSQL_DATABASE=openmrs
+      - MYSQL_USER=openmrs
+      - MYSQL_PASSWORD=openmrs
+    ports:
+      - "3307:3306"
+    volumes:
+      - openmrs_mysql_data:/var/lib/mysql
+    networks:
+      - mednet
+
+  openmrs:
+    build:
+      context: .
+      dockerfile: Dockerfile.openmrs-arm64
+    container_name: openmrs-arm64
+    depends_on:
+      - openmrs-db
+    ports:
+      - "8083:8080"
+    environment:
+      - DB_HOST=openmrs-db-arm64
+      - DB_PORT=3306
+      - DB_DATABASE=openmrs
+      - DB_USERNAME=openmrs
+      - DB_PASSWORD=openmrs
+      - DB_CREATE_TABLES=true
+      - DB_AUTO_UPDATE=true
+      - JAVA_OPTS=-Xms2g -Xmx4g -XX:+UseG1GC
+    networks:
+      - mednet
+
+networks:
+  mednet:
+    name: hapi-openmrs-demo_mednet
+    external: true
+
+volumes:
+  openmrs_mysql_data:
+    driver: local

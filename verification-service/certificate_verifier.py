@@ -335,6 +335,6 @@ def health():
 
 if __name__ == '__main__':
     print("Certificate Verification Service Starting...")
-    print("Access at: http://localhost:5004")
+    print("Access at: http://localhost:5002")
     print("Certificate verification and QR code generation available")
-    app.run(host='0.0.0.0', port=5004, debug=True)
+    app.run(host='0.0.0.0', port=5002, debug=True)

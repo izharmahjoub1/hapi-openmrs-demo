@@ -1,0 +1,343 @@
+version: "3.9"
+
+services:
+  # ===========================================
+  # HOSPITAL NETWORK - OpenMRS and HAPI FHIR
+  # ===========================================
+
+  # HAPI FHIR Server (Main FHIR Server)
+  hapi-fhir:
+    image: hapiproject/hapi:latest
+    platform: linux/amd64
+    container_name: hapi-fhir-server
+    environment:
+      - hapi.fhir.server_address=http://localhost:8080/fhir
+    ports:
+      - "8082:8080" # External access for FHIR API
+    networks:
+      - hospital
+      - ips # Also connected to IPS for patient data access
+      - fse # Also connected to FSE for claims processing
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/fhir/metadata" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # OpenMRS Database
+  openmrs-db:
+    image: mysql:8.0
+    container_name: openmrs-database
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: openmrs
+      MYSQL_USER: openmrs
+      MYSQL_PASSWORD: openmrs
+    command: [ "--default-authentication-plugin=mysql_native_password", "--character-set-server=utf8", "--collation-server=utf8_general_ci" ]
+    volumes:
+      - openmrs-db-data:/var/lib/mysql
+    networks:
+      - hospital
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # OpenMRS Application
+  openmrs:
+    image: openmrs/openmrs-reference-application-distro:latest
+    platform: linux/amd64
+    container_name: openmrs-application
+    environment:
+      - DB_HOST=openmrs-db
+      - DB_DATABASE=openmrs
+      - DB_USERNAME=openmrs
+      - DB_PASSWORD=openmrs
+      - DB_CREATE_TABLES=true
+      - DB_AUTO_UPDATE=true
+      - JAVA_OPTS=-Xms256m -Xmx1g -XX:+UseG1GC -XX:MaxGCPauseMillis=200
+    depends_on:
+      openmrs-db:
+        condition: service_healthy
+    ports:
+      - "8083:8080" # External access for OpenMRS
+    networks:
+      - hospital
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/openmrs" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  # ===========================================
+  # IPS NETWORK - Patient Passport & Health Certificates
+  # ===========================================
+
+  # Enhanced Vue Backend (Patient Passport Backend)
+  enhanced-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.enhanced-backend
+    container_name: patient-passport-backend
+    environment:
+      - FHIR_SERVER_URL=http://hapi-fhir:8080/fhir
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+    ports:
+      - "5005:5005" # External access for Patient Passport API
+    networks:
+      - ips
+      - hospital # To access HAPI FHIR
+    depends_on:
+      hapi-fhir:
+        condition: service_healthy
+    volumes:
+      - ./enhanced_vue_backend.py:/app/app.py:ro
+      - ./requirements.txt:/app/requirements.txt:ro
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:5005/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Patient Passport Frontend
+  patient-passport-frontend:
+    build:
+      context: ./patient-passport
+      dockerfile: ../Dockerfile.vue-frontend
+    container_name: patient-passport-frontend
+    environment:
+      - VUE_APP_API_URL=http://enhanced-backend:5005/api
+    ports:
+      - "3000:3000" # External access for Patient Passport UI
+    networks:
+      - ips
+    depends_on:
+      enhanced-backend:
+        condition: service_healthy
+    volumes:
+      - ./patient-passport:/app:ro
+      - /app/node_modules
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:3000" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Certificate Verification Service
+  certificate-verifier:
+    build:
+      context: ./verification-service
+      dockerfile: Dockerfile
+    container_name: certificate-verifier
+    environment:
+      - PKI_SERVICE_URL=http://enhanced-backend:5005/api
+      - VERIFICATION_SERVICE_URL=http://certificate-verifier:5002
+    ports:
+      - "5002:5002" # External access for Certificate Verification
+    networks:
+      - ips
+    depends_on:
+      enhanced-backend:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:5002/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # ===========================================
+  # FSE NETWORK - Financial Services Exchange & Claims Adjudicator
+  # ===========================================
+
+  # MongoDB for FSE
+  fse-mongo:
+    image: mongo:7.0
+    container_name: fse-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: fse-microservice
+    ports:
+      - "27017:27017" # External access for MongoDB management
+    volumes:
+      - fse-mongo-data:/data/db
+    networks:
+      - fse
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # FSE Microservice Backend (Mock Service) - DISABLED: Using real FSE system
+  # fse-backend:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.fse-backend
+  #   container_name: fse-microservice-backend
+  #   environment:
+  #     - NODE_ENV=development
+  #     - PORT=4000
+  #     - MONGODB_URI=mongodb://admin:password123@fse-mongo:27017/fse-microservice?authSource=admin
+  #     - FHIR_BASE_URL=http://hapi-fhir:8080/fhir
+  #     - MPI_URL=http://hapi-fhir:8080/fhir
+  #     - CORS_ORIGIN=http://localhost:3002
+  #   ports:
+  #     - "4000:4000" # External access for FSE API
+  #   networks:
+  #     - fse
+  #     - hospital # To access HAPI FHIR
+  #   depends_on:
+  #     fse-mongo:
+  #       condition: service_healthy
+  #     hapi-fhir:
+  #       condition: service_healthy
+  #   volumes:
+  #     - fse-logs:/app/logs
+  #     - fse-uploads:/app/uploads
+  #   healthcheck:
+  #     test: [ "CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:4000/health" ]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 40s
+
+  # FSE Frontend (Mock React App) - DISABLED: Using real FSE system
+  # fse-frontend:
+  #   build:
+  #     context: ./fse-frontend
+  #     dockerfile: ../Dockerfile.fse-frontend
+  #   container_name: fse-react-frontend
+  #   environment:
+  #     - REACT_APP_API_URL=http://fse-backend:4000
+  #   ports:
+  #     - "3002:3000" # External access for FSE UI (avoiding conflict with Patient Passport)
+  #   networks:
+  #     - fse
+  #   depends_on:
+  #     fse-backend:
+  #       condition: service_healthy
+  #   volumes:
+  #     - ./fse-frontend:/app:ro
+  #     - /app/node_modules
+  #   healthcheck:
+  #     test: [ "CMD", "curl", "-f", "http://localhost:3000" ]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 60s
+
+  # Claims Adjudicator Backend (Mock Service) - DISABLED: Using real Claims Adjudicator
+  # claims-adjudicator-backend:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.claims-backend
+  #   container_name: claims-adjudicator-backend
+  #   environment:
+  #     - NODE_ENV=development
+  #     - PORT=5000
+  #     - FHIR_BASE_URL=http://hapi-fhir:8080/fhir
+  #     - FHIR_AUTH_TYPE=none
+  #     - JWT_SECRET=your-jwt-secret-key
+  #   ports:
+  #     - "5000:5000" # External access for Claims Adjudicator API
+  #   networks:
+  #     - fse
+  #     - hospital # To access HAPI FHIR
+  #   depends_on:
+  #     hapi-fhir:
+  #       condition: service_healthy
+  #   volumes:
+  #     - claims-logs:/app/logs
+  #   healthcheck:
+  #     test: [ "CMD", "curl", "-f", "http://localhost:5000/health" ]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 60s
+
+  # Claims Adjudicator Frontend (Mock Service) - DISABLED: Using real Claims Adjudicator
+  # claims-adjudicator-frontend:
+  #   build:
+  #     context: ./claims-frontend
+  #     dockerfile: ../Dockerfile.claims-frontend
+  #   container_name: claims-adjudicator-frontend
+  #   environment:
+  #     - REACT_APP_API_URL=http://claims-adjudicator-backend:5000
+  #   ports:
+  #     - "3001:3000" # External access for Claims Adjudicator UI
+  #   networks:
+  #     - fse
+  #   depends_on:
+  #     claims-adjudicator-backend:
+  #       condition: service_healthy
+  #   volumes:
+  #     - ./claims-frontend:/app:ro
+  #     - /app/node_modules
+  #   healthcheck:
+  #     test: [ "CMD", "curl", "-f", "http://localhost:3000" ]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 60s
+
+  # ===========================================
+  # SHARED SERVICES (Connected to multiple networks)
+  # ===========================================
+
+  # HAPI FHIR for Claims (Separate instance for claims processing)
+  hapi-fhir-claims:
+    image: hapiproject/hapi:latest
+    platform: linux/amd64
+    container_name: hapi-fhir-claims
+    environment:
+      - hapi.fhir.server_address=http://localhost:8080/fhir
+    ports:
+      - "8084:8080" # External access for Claims FHIR API (avoid conflict with OpenMRS on 8083)
+    networks:
+      - fse
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/fhir/metadata" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  # Hospital network volumes
+  openmrs-db-data:
+    driver: local
+
+  # FSE network volumes
+  fse-mongo-data:
+    driver: local
+  fse-logs:
+    driver: local
+  fse-uploads:
+    driver: local
+  claims-logs:
+    driver: local
+
+networks:
+  # IPS Network - Patient Passport & Health Certificates
+  ips:
+    external: true
+    name: ips
+
+  # Hospital Network - OpenMRS and HAPI FHIR
+  hospital:
+    external: true
+    name: hospital
+
+  # FSE Network - Financial Services Exchange & Claims Adjudicator
+  fse:
+    external: true
+    name: fse

@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy requirements and install dependencies
+COPY verification-service/requirements.txt .
+RUN pip install -r requirements.txt
+
+# Copy the real verification app
+COPY verification-service/verification_app_fixed.py ./verification_app.py
+
+# Expose port
+EXPOSE 5002
+
+# Start the real verification app
+CMD ["python", "verification_app.py"]

@@ -1,0 +1,18 @@
+FROM node:16-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY vue-frontend/patient-passport-app/package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source code
+COPY vue-frontend/patient-passport-app/ .
+
+# Expose port
+EXPOSE 3000
+
+# Start the real Vue.js application
+CMD ["npm", "run", "serve"]

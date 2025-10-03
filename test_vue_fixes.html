@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vue Fixes Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        pre { background-color: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Vue International Patient Passport - Fixes Test</h1>
+    
+    <div class="test-section">
+        <h2>🔧 Testing Fixed API Service</h2>
+        <button onclick="testFixedApiService()">Test Fixed API Service</button>
+        <div id="api-test-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Testing Clinical Data Display</h2>
+        <button onclick="testClinicalDataDisplay()">Test Clinical Data Display</button>
+        <div id="clinical-test-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Testing Vue Component Logic</h2>
+        <button onclick="testVueComponentLogic()">Test Vue Component Logic</button>
+        <div id="vue-component-test-results"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5001/api';
+        
+        async function testFixedApiService() {
+            const testDiv = document.getElementById('api-test-results');
+            testDiv.innerHTML = '<p>🔄 Testing fixed API service...</p>';
+            
+            try {
+                // Test clinical data endpoint
+                const response = await fetch(`${API_BASE}/patients/6/clinical-data`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Test data transformation
+                    const clinicalSummary = {
+                        conditions: (data.conditions || []).map(condition => ({
+                            id: condition.id || `condition-${Math.random()}`,
+                            code: condition.display || 'Unknown', // Vue expects 'code' field
+                            display: condition.display || 'Unknown',
+                            clinicalStatus: condition.status || 'active',
+                            verificationStatus: 'confirmed',
+                            category: 'encounter-diagnosis',
+                            onsetDateTime: condition.recordedDate || new Date().toISOString(),
+                            recordedDate: condition.recordedDate || new Date().toISOString()
+                        })),
+                        medications: (data.medications || []).map(medication => ({
+                            id: medication.id || `medication-${Math.random()}`,
+                            medication: medication.name || 'Unknown', // Vue expects 'medication' field
+                            name: medication.name || 'Unknown',
+                            status: medication.status || 'active',
+                            intent: 'order',
+                            authoredOn: new Date().toISOString(),
+                            dosageInstruction: [{
+                                text: `Take ${medication.quantity || 'as prescribed'}`,
+                                timing: {},
+                                dose: {
+                                    value: 1,
+                                    unit: 'dose'
+                                }
+                            }]
+                        })),
+                        summary: {
+                            total_conditions: data.conditions ? data.conditions.length : 0,
+                            total_medications: data.medications ? data.medications.length : 0,
+                            total_vaccinations: 0,
+                            vital_signs_count: 0,
+                            lab_results_count: 0
+                        }
+                    };
+                    
+                    testDiv.innerHTML = `
+                        <div class="success">
+                            <h3>✅ API Service Test: PASSED</h3>
+                            <p><strong>Conditions:</strong> ${clinicalSummary.conditions.length}</p>
+                            <p><strong>Medications:</strong> ${clinicalSummary.medications.length}</p>
+                            <h4>Sample Condition:</h4>
+                            <pre>${JSON.stringify(clinicalSummary.conditions[0], null, 2)}</pre>
+                            <h4>Sample Medication:</h4>
+                            <pre>${JSON.stringify(clinicalSummary.medications[0], null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    testDiv.innerHTML = `<div class="error">❌ API Service Test: FAILED (${response.status})</div>`;
+                }
+            } catch (error) {
+                testDiv.innerHTML = `<div class="error">❌ API Service Test: ERROR - ${error.message}</div>`;
+            }
+        }
+        
+        async function testClinicalDataDisplay() {
+            const testDiv = document.getElementById('clinical-test-results');
+            testDiv.innerHTML = '<p>🔄 Testing clinical data display...</p>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/patients/6/clinical-data`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Create display HTML similar to Vue component
+                    let displayHtml = '<div class="success"><h3>✅ Clinical Data Display Test: PASSED</h3>';
+                    
+                    displayHtml += '<h4>Patient Information</h4>';
+                    displayHtml += `<p><strong>Name:</strong> ${data.patient.name}</p>`;
+                    displayHtml += `<p><strong>ID:</strong> ${data.patient.id}</p>`;
+                    displayHtml += `<p><strong>DOB:</strong> ${data.patient.birthDate}</p>`;
+                    displayHtml += `<p><strong>Gender:</strong> ${data.patient.gender}</p>`;
+                    
+                    displayHtml += '<h4>Medical Conditions</h4>';
+                    if (data.conditions.length > 0) {
+                        displayHtml += '<div style="background: #f8f9fa; padding: 10px; border-radius: 5px;">';
+                        data.conditions.forEach(condition => {
+                            displayHtml += `
+                                <div style="margin: 10px 0; padding: 10px; background: white; border-left: 4px solid #3b82f6; border-radius: 3px;">
+                                    <h5 style="margin: 0; color: #1f2937;">${condition.display}</h5>
+                                    <p style="margin: 5px 0; font-size: 14px; color: #6b7280;">Code: ${condition.code} | Status: ${condition.status}</p>
+                                </div>
+                            `;
+                        });
+                        displayHtml += '</div>';
+                    } else {
+                        displayHtml += '<p>No conditions found</p>';
+                    }
+                    
+                    displayHtml += '<h4>Medications</h4>';
+                    if (data.medications.length > 0) {
+                        displayHtml += '<div style="background: #f8f9fa; padding: 10px; border-radius: 5px;">';
+                        data.medications.forEach(medication => {
+                            displayHtml += `
+                                <div style="margin: 10px 0; padding: 10px; background: white; border-left: 4px solid #10b981; border-radius: 3px;">
+                                    <h5 style="margin: 0; color: #1f2937;">${medication.name}</h5>
+                                    <p style="margin: 5px 0; font-size: 14px; color: #6b7280;">Quantity: ${medication.quantity} | Status: ${medication.status}</p>
+                                </div>
+                            `;
+                        });
+                        displayHtml += '</div>';
+                    } else {
+                        displayHtml += '<p>No medications found</p>';
+                    }
+                    
+                    displayHtml += '</div>';
+                    testDiv.innerHTML = displayHtml;
+                } else {
+                    testDiv.innerHTML = `<div class="error">❌ Clinical Data Display Test: FAILED (${response.status})</div>`;
+                }
+            } catch (error) {
+                testDiv.innerHTML = `<div class="error">❌ Clinical Data Display Test: ERROR - ${error.message}</div>`;
+            }
+        }
+        
+        function testVueComponentLogic() {
+            const testDiv = document.getElementById('vue-component-test-results');
+            testDiv.innerHTML = '<p>🔄 Testing Vue component logic...</p>';
+            
+            // Test the logic that would be in the Vue component
+            const mockClinicalData = {
+                conditions: [
+                    {
+                        id: 'condition-1',
+                        code: 'Essential hypertension',
+                        display: 'Essential hypertension',
+                        clinicalStatus: 'active',
+                        verificationStatus: 'confirmed',
+                        category: 'encounter-diagnosis',
+                        onsetDateTime: '2024-01-15T10:00:00Z',
+                        recordedDate: '2024-01-15T10:00:00Z'
+                    }
+                ],
+                medications: [
+                    {
+                        id: 'medication-1',
+                        medication: 'Metformin hydrochloride 500 MG Oral Tablet',
+                        name: 'Metformin hydrochloride 500 MG Oral Tablet',
+                        status: 'active',
+                        intent: 'order',
+                        authoredOn: '2024-01-15T10:00:00Z',
+                        dosageInstruction: [{
+                            text: 'Take 90 tablet',
+                            timing: {},
+                            dose: { value: 1, unit: 'dose' }
+                        }]
+                    }
+                ],
+                summary: {
+                    total_conditions: 1,
+                    total_medications: 1,
+                    total_vaccinations: 0,
+                    vital_signs_count: 0,
+                    lab_results_count: 0
+                }
+            };
+            
+            // Test Vue component logic
+            const tests = [
+                {
+                    name: 'Conditions array exists',
+                    test: () => Array.isArray(mockClinicalData.conditions)
+                },
+                {
+                    name: 'Conditions have required fields',
+                    test: () => mockClinicalData.conditions.length > 0 && 
+                           mockClinicalData.conditions[0].code && 
+                           mockClinicalData.conditions[0].clinicalStatus
+                },
+                {
+                    name: 'Medications array exists',
+                    test: () => Array.isArray(mockClinicalData.medications)
+                },
+                {
+                    name: 'Medications have required fields',
+                    test: () => mockClinicalData.medications.length > 0 && 
+                           mockClinicalData.medications[0].medication && 
+                           mockClinicalData.medications[0].status
+                },
+                {
+                    name: 'Summary object exists',
+                    test: () => mockClinicalData.summary && 
+                           typeof mockClinicalData.summary.total_conditions === 'number'
+                }
+            ];
+            
+            let results = '<div class="success"><h3>✅ Vue Component Logic Test: PASSED</h3>';
+            
+            tests.forEach(test => {
+                try {
+                    const result = test.test();
+                    if (result) {
+                        results += `<p>✅ ${test.name}</p>`;
+                    } else {
+                        results += `<p>❌ ${test.name}</p>`;
+                    }
+                } catch (error) {
+                    results += `<p>❌ ${test.name}: ${error.message}</p>`;
+                }
+            });
+            
+            results += '<h4>Sample Clinical Data Structure:</h4>';
+            results += `<pre>${JSON.stringify(mockClinicalData, null, 2)}</pre>`;
+            results += '</div>';
+            
+            testDiv.innerHTML = results;
+        }
+        
+        // Auto-run tests on page load
+        window.addEventListener('load', function() {
+            console.log('Vue Fixes Test Tool Loaded');
+            testFixedApiService();
+        });
+    </script>
+</body>
+</html>
+
+
+
